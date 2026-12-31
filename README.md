@@ -1,44 +1,24 @@
+# GoodDoctor - Clinic Management System
+
 > [!NOTE]
 > This is an older project, shared publicly as-is and free for anyone to use or learn from. It is no longer updated or maintained, and it does not reflect my current skills or the standard of my professional work, so please do not use it to evaluate me.
 
-/***********************************************
- * Copyright (C) 2016-2022 ALALFY
- *
- * This file is part of GoodDoctor.
- *
- * GoodDoctor can not be copied
- * and/or distributed without the express
- * permission of ALALFY
+A clinic management web app for a doctor's practice, built with Laravel and Livewire. It handles patients, appointments and the clinic's medical records, and prints prescriptions and orders for tests and X-rays. It was built to run on a local Windows machine inside the clinic.
 
- ***********************************************/
+## Tech stack
+- Laravel 8, PHP 7.3 / 8.0, MySQL
+- Livewire 2 for the interactive screens, AdminLTE for the admin layout
+- Laravel WebSockets (Pusher protocol) for live updates
+- mcamara/laravel-localization (Arabic and English)
+- spatie/laravel-backup for database backups
 
-###############################################
-#######                             ###########
-#######        GoodDoctor           ###########
-#######                             ###########
-###############################################
-
-### It is not allowed to :-
-
-* modify any file in the project
-* delete any file or part of a file
-* use an external developer to modify or add to the project
-* use any software from an external source to modify or add to the project other than the software authorized by the sole developer alalfy
-* change, re-install or add any authorized or unauthorized programs from the developer except through the only installation program available to the project
-* use any installation key or activation code from any party, and we do not have any selling or distributing installation keys or activation code
-* use any crack or external activation program, and we do not have any activation programs, license files, or external activation dongles
-
-### It is not allowed to refund any money paid after using the program for more than 30 days or registering 300 expired appointments
-
-### Any defect or error in the programming and design that is discovered before the passage of 30 days or 300 expired dates, the user has the right to recover the price of the license
-
-### Any defect or error in the programming and design is discovered after 30 days or 300 expired dates, and it is dealt with and repaired by the user and he has no right to demand the license
-
-### Any defect or error resulting from misuse of the user is dealt with on the system of adding a feature / fixing a defect that is explained below
-
-### To add an advantage or fix a defect as a result of misuse, an appropriate price is agreed upon between the two parties and an appropriate period for implementation and installation, and the price is added to the total license price
-
-### Any violation of the above terms is considered a violation of the license of the program and any technical support or updates for the project are considered void.
-
-The user is not entitled to claim any material rights or recover any amounts paid
-
+## Features
+- Patients: records, medical history, diseases, tests, X-rays and patient cards
+- Appointments: appointment types, today / yesterday / upcoming / finished / by-date views, and a "current appointment" screen that refreshes live over WebSockets
+- Medical catalogs: drugs, diseases, tests, X-rays and patient instructions, with seeders that fill the drug and disease lists
+- Prescriptions (recipes) linked to drugs, with a settings page to design the printed prescription
+- Printable prescriptions, instructions and test / X-ray orders for each appointment
+- Users with roles, login, profile and a demo login
+- First-run installer that creates the database, runs migrations and seeds data
+- Database backup list, download and restore
+- Machine-bound license check (Windows registry, disk serial and system UUID), currently turned off in the routes
